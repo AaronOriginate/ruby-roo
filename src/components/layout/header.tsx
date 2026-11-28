@@ -1,19 +1,15 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { LogoWordmark } from "@/components/brand/logo-wordmark";
 import { LogoIcon } from "@/components/brand/logo-icon";
-import { ThemeToggle } from "@/components/ui/theme-toggle";
-import { CTAButton } from "@/components/ui/cta-button";
 
 const navItems = [
-  { label: "Education", href: "#education" },
-  { label: "Strategy", href: "#strategy" },
+  { label: "Education", href: "#education-pathway" },
+  { label: "Strategy", href: "#strategy-pathway" },
   { label: "How We Work", href: "#how-we-work" },
   { label: "About", href: "#about" },
-  { label: "Insights", href: "#insights" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -23,13 +19,12 @@ export function Header() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 100);
     };
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Lock body scroll when mobile menu is open
   useEffect(() => {
     if (mobileOpen) {
       document.body.style.overflow = "hidden";
@@ -45,151 +40,144 @@ export function Header() {
     <>
       <header
         className={cn(
-          "fixed top-0 left-0 right-0 z-40",
-          "transition-all duration-300",
+          "fixed top-0 left-0 right-0 z-50",
+          "transition-all duration-[400ms] ease-[cubic-bezier(0.4,0,0.2,1)]",
           scrolled
-            ? "bg-bg-primary/80 backdrop-blur-xl border-b border-border shadow-sm"
-            : "bg-transparent"
+            ? "py-4 px-5 md:px-10 lg:px-20 bg-[rgba(35,31,32,0.85)] backdrop-blur-[12px] border-b border-[rgba(255,255,255,0.06)]"
+            : "py-6 px-5 md:px-10 lg:px-20 bg-transparent"
         )}
       >
-        <div className="mx-auto max-w-[1280px] px-5 md:px-10 lg:px-20">
-          <div className="flex h-16 md:h-20 items-center justify-between">
-            {/* Logo */}
-            <a href="/" className="flex-shrink-0 text-text-primary" aria-label="Ruby Roo home">
-              {/* Desktop wordmark */}
-              <LogoWordmark className="hidden md:block w-40" />
-              {/* Mobile icon */}
-              <LogoIcon className="block md:hidden w-10" />
+        <div className="mx-auto max-w-[var(--max-width)] flex items-center justify-between">
+          {/* Logo */}
+          <a
+            href="/"
+            className={cn(
+              "flex-shrink-0 text-[var(--text-on-dark)]",
+              "transition-transform duration-[400ms] ease-[cubic-bezier(0.4,0,0.2,1)] origin-left",
+              scrolled && "scale-[0.8]"
+            )}
+            aria-label="Ruby Roo home"
+          >
+            <LogoWordmark className="hidden md:block w-40" />
+            <LogoIcon className="block md:hidden w-10" />
+          </a>
+
+          {/* Desktop nav */}
+          <nav className="hidden lg:flex items-center gap-8" aria-label="Main navigation">
+            {navItems.map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                className={cn(
+                  "relative font-[family-name:var(--font-body)] text-[0.9375rem] font-medium",
+                  "text-[var(--text-on-dark)] hover:text-[var(--accent-hover)]",
+                  "transition-colors duration-200",
+                  "group"
+                )}
+              >
+                {item.label}
+                <span
+                  className={cn(
+                    "absolute -bottom-1 left-0 h-[1px] w-0 bg-[var(--accent)]",
+                    "transition-all duration-300 group-hover:w-full"
+                  )}
+                />
+              </a>
+            ))}
+          </nav>
+
+          {/* Right side controls */}
+          <div className="flex items-center gap-3">
+            {/* Desktop CTA */}
+            <a
+              href="#contact"
+              className={cn(
+                "hidden md:inline-flex items-center justify-center",
+                "px-6 py-2.5 rounded-[4px]",
+                "bg-[var(--accent)] text-white",
+                "font-[family-name:var(--font-body)] text-sm font-semibold",
+                "hover:bg-[var(--accent-hover)] transition-colors duration-200"
+              )}
+            >
+              Book a free call
             </a>
 
-            {/* Desktop nav */}
-            <nav className="hidden lg:flex items-center gap-8" aria-label="Main navigation">
-              {navItems.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  className={cn(
-                    "relative text-sm font-medium text-text-secondary",
-                    "hover:text-accent transition-colors duration-200",
-                    "group"
-                  )}
-                >
-                  {item.label}
-                  <span
-                    className={cn(
-                      "absolute -bottom-1 left-0 h-[2px] w-0 bg-accent",
-                      "transition-all duration-200 group-hover:w-full"
-                    )}
-                  />
-                </a>
-              ))}
-            </nav>
-
-            {/* Right side controls */}
-            <div className="flex items-center gap-3">
-              <ThemeToggle />
-
-              {/* Desktop CTA */}
-              <CTAButton
-                variant="primary"
-                size="sm"
-                href="#contact"
-                className="hidden md:inline-flex"
-              >
-                Book a Call
-              </CTAButton>
-
-              {/* Mobile hamburger */}
-              <button
+            {/* Mobile hamburger */}
+            <button
+              className={cn(
+                "lg:hidden flex flex-col items-center justify-center",
+                "w-12 h-12 gap-1.5",
+                "text-[var(--text-on-dark)]"
+              )}
+              onClick={() => setMobileOpen(!mobileOpen)}
+              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-expanded={mobileOpen}
+            >
+              <span
                 className={cn(
-                  "lg:hidden flex flex-col items-center justify-center",
-                  "w-9 h-9 gap-1.5",
-                  "text-text-primary"
+                  "block h-0.5 w-6 bg-current origin-center transition-all duration-300",
+                  mobileOpen && "rotate-45 translate-y-[4px]"
                 )}
-                onClick={() => setMobileOpen(!mobileOpen)}
-                aria-label={mobileOpen ? "Close menu" : "Open menu"}
-                aria-expanded={mobileOpen}
-              >
-                <motion.span
-                  className="block h-0.5 w-6 bg-current origin-center"
-                  animate={
-                    mobileOpen
-                      ? { rotate: 45, y: 4 }
-                      : { rotate: 0, y: 0 }
-                  }
-                  transition={{ duration: 0.2 }}
-                />
-                <motion.span
-                  className="block h-0.5 w-6 bg-current"
-                  animate={mobileOpen ? { opacity: 0 } : { opacity: 1 }}
-                  transition={{ duration: 0.2 }}
-                />
-                <motion.span
-                  className="block h-0.5 w-6 bg-current origin-center"
-                  animate={
-                    mobileOpen
-                      ? { rotate: -45, y: -4 }
-                      : { rotate: 0, y: 0 }
-                  }
-                  transition={{ duration: 0.2 }}
-                />
-              </button>
-            </div>
+              />
+              <span
+                className={cn(
+                  "block h-0.5 w-6 bg-current transition-all duration-300",
+                  mobileOpen && "opacity-0"
+                )}
+              />
+              <span
+                className={cn(
+                  "block h-0.5 w-6 bg-current origin-center transition-all duration-300",
+                  mobileOpen && "-rotate-45 -translate-y-[4px]"
+                )}
+              />
+            </button>
           </div>
         </div>
       </header>
 
       {/* Mobile overlay */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className={cn(
-              "fixed inset-0 z-30 bg-bg-primary",
-              "flex flex-col items-center justify-center",
-              "lg:hidden"
-            )}
-          >
-            <nav className="flex flex-col items-center gap-8" aria-label="Mobile navigation">
-              {navItems.map((item, i) => (
-                <motion.a
-                  key={item.label}
-                  href={item.href}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 + i * 0.05, duration: 0.3 }}
-                  className={cn(
-                    "font-display text-3xl font-semibold",
-                    "text-text-primary hover:text-accent",
-                    "transition-colors duration-200"
-                  )}
-                  onClick={() => setMobileOpen(false)}
-                >
-                  {item.label}
-                </motion.a>
-              ))}
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4, duration: 0.3 }}
-                className="mt-4"
-              >
-                <CTAButton
-                  variant="primary"
-                  href="#contact"
-                  onClick={() => setMobileOpen(false)}
-                >
-                  Book a Call
-                </CTAButton>
-              </motion.div>
-            </nav>
-          </motion.div>
+      <div
+        className={cn(
+          "fixed inset-0 z-40 bg-[var(--bg-dark)]",
+          "flex flex-col items-center justify-center",
+          "lg:hidden transition-opacity duration-300",
+          mobileOpen
+            ? "opacity-100 pointer-events-auto"
+            : "opacity-0 pointer-events-none"
         )}
-      </AnimatePresence>
+      >
+        <nav className="flex flex-col items-center gap-8" aria-label="Mobile navigation">
+          {navItems.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              className={cn(
+                "font-[family-name:var(--font-display)] text-[clamp(1.5rem,4vw,2rem)] font-bold",
+                "text-[var(--text-on-dark)] hover:text-[var(--accent)]",
+                "transition-colors duration-200"
+              )}
+              onClick={() => setMobileOpen(false)}
+            >
+              {item.label}
+            </a>
+          ))}
+
+          <a
+            href="#contact"
+            className={cn(
+              "mt-4 inline-flex items-center justify-center",
+              "px-8 py-4 rounded-[4px]",
+              "bg-[var(--accent)] text-white",
+              "font-[family-name:var(--font-body)] text-base font-semibold",
+              "hover:bg-[var(--accent-hover)] transition-colors duration-200"
+            )}
+            onClick={() => setMobileOpen(false)}
+          >
+            Book a free call
+          </a>
+        </nav>
+      </div>
     </>
   );
 }

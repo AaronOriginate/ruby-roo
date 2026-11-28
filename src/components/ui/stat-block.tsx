@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 interface StatBlockProps {
@@ -30,54 +29,60 @@ export function StatBlock({
   className,
 }: StatBlockProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
   const [displayValue, setDisplayValue] = useState(0);
+  const [hasAnimated, setHasAnimated] = useState(false);
 
   useEffect(() => {
-    if (!isInView) return;
+    if (!ref.current || hasAnimated) return;
 
-    const startTime = Date.now();
-    const durationMs = duration * 1000;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setHasAnimated(true);
 
-    const animate = () => {
-      const elapsed = Date.now() - startTime;
-      const progress = Math.min(elapsed / durationMs, 1);
+          const prefersReduced =
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-      // Ease-out cubic
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setDisplayValue(eased * value);
+          if (prefersReduced) {
+            setDisplayValue(value);
+            return;
+          }
 
-      if (progress < 1) {
-        requestAnimationFrame(animate);
-      } else {
-        setDisplayValue(value);
-      }
-    };
+          const startTime = Date.now();
+          const durationMs = duration * 1000;
 
-    requestAnimationFrame(animate);
-  }, [isInView, value, duration]);
+          const animate = () => {
+            const elapsed = Date.now() - startTime;
+            const progress = Math.min(elapsed / durationMs, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            setDisplayValue(eased * value);
 
-  // Check for reduced motion preference
-  const prefersReducedMotion =
-    typeof window !== "undefined" &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (progress < 1) {
+              requestAnimationFrame(animate);
+            } else {
+              setDisplayValue(value);
+            }
+          };
 
-  const formattedValue = prefersReducedMotion
-    ? value.toFixed(decimals)
-    : displayValue.toFixed(decimals);
+          requestAnimationFrame(animate);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "-50px" }
+    );
+
+    observer.observe(ref.current);
+
+    return () => observer.disconnect();
+  }, [value, duration, hasAnimated]);
+
+  const formattedValue = displayValue.toFixed(decimals);
 
   return (
-    <motion.div
-      ref={ref}
-      className={cn("text-center", className)}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ duration: 0.5 }}
-    >
+    <div ref={ref} className={cn("text-center", className)} data-reveal>
       <span
         className={cn(
-          "block font-mono font-bold text-accent",
+          "block font-[family-name:var(--font-mono)] font-bold text-[var(--accent)]",
           "text-[clamp(2.5rem,5vw,4rem)]",
           "leading-none tracking-tight"
         )}
@@ -88,12 +93,12 @@ export function StatBlock({
       </span>
       <span
         className={cn(
-          "mt-2 block font-body text-sm font-normal",
-          "uppercase tracking-wider text-text-secondary"
+          "mt-2 block font-[family-name:var(--font-body)] text-sm font-normal",
+          "uppercase tracking-wider text-[var(--text-on-dark-muted)]"
         )}
       >
         {label}
       </span>
-    </motion.div>
+    </div>
   );
 }

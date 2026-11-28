@@ -1,20 +1,13 @@
 "use client";
 
-import { motion } from "framer-motion";
-
 export function WhatsAppButton() {
   return (
-    <motion.a
+    <a
       href="https://wa.me/447367212240"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Message us on WhatsApp"
-      className="fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-lg hover:shadow-xl hover:bg-[#20BD5A] transition-shadow duration-200"
-      initial={{ scale: 0, opacity: 0 }}
-      animate={{ scale: 1, opacity: 1 }}
-      transition={{ delay: 2, duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-      whileHover={{ scale: 1.1 }}
-      whileTap={{ scale: 0.95 }}
+      className="fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 rounded-full bg-[#25D366] text-white shadow-lg hover:shadow-xl hover:bg-[#20BD5A] hover:scale-110 active:scale-95 transition-all duration-200"
     >
       {/* WhatsApp icon */}
       <svg
@@ -28,11 +21,11 @@ export function WhatsAppButton() {
 
       {/* Notification dot */}
       <span className="absolute -top-1 -right-1 flex h-5 w-5">
-        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75" />
-        <span className="relative inline-flex rounded-full h-5 w-5 bg-accent items-center justify-center">
+        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--accent)] opacity-75" />
+        <span className="relative inline-flex rounded-full h-5 w-5 bg-[var(--accent)] items-center justify-center">
           <span className="text-white text-[10px] font-bold">1</span>
         </span>
       </span>
-    </motion.a>
+    </a>
   );
 }

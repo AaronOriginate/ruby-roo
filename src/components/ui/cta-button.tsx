@@ -2,19 +2,17 @@
 
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
-import { motion } from "framer-motion";
 import type { ComponentProps } from "react";
 
 const ctaButtonVariants = cva(
   [
     "relative overflow-hidden inline-flex items-center justify-center gap-2",
-    "font-body font-semibold text-base",
-    "rounded-full",
+    "font-[family-name:var(--font-body)] font-semibold text-base",
+    "rounded-[4px]",
     "transition-all duration-200 ease-out",
-    "focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2",
+    "focus-visible:outline-2 focus-visible:outline-[var(--accent)] focus-visible:outline-offset-2",
     "disabled:pointer-events-none disabled:opacity-50",
     "cursor-pointer",
-    /* Swipe fill pseudo-element */
     "before:absolute before:inset-0 before:origin-left before:scale-x-0",
     "before:transition-transform before:duration-300 before:ease-out",
     "hover:before:scale-x-100",
@@ -23,16 +21,16 @@ const ctaButtonVariants = cva(
     variants: {
       variant: {
         primary: [
-          "bg-accent text-white",
-          "before:bg-accent-hover",
+          "bg-[var(--accent)] text-white",
+          "before:bg-[var(--accent-hover)]",
           "active:scale-[0.98]",
           "px-8 py-4",
         ],
         ghost: [
-          "bg-transparent text-text-primary",
-          "border border-border",
-          "before:bg-accent",
-          "hover:border-accent hover:text-white",
+          "bg-transparent text-[var(--text-on-dark)]",
+          "border border-[var(--border-dark)]",
+          "before:bg-[var(--accent)]",
+          "hover:border-[var(--accent)] hover:text-white",
           "active:scale-[0.98]",
           "px-8 py-4",
         ],
@@ -68,24 +66,16 @@ export function CTAButton({
 
   if (href) {
     return (
-      <motion.a
-        href={href}
-        className={classes}
-        whileTap={{ scale: 0.98 }}
-      >
+      <a href={href} className={classes}>
         <span className="relative z-10">{children}</span>
-      </motion.a>
+      </a>
     );
   }
 
   return (
-    <motion.button
-      className={classes}
-      whileTap={{ scale: 0.98 }}
-      {...(props as ComponentProps<typeof motion.button>)}
-    >
+    <button className={classes} {...props}>
       <span className="relative z-10">{children}</span>
-    </motion.button>
+    </button>
   );
 }
 

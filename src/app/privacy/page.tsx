@@ -14,16 +14,16 @@ export default function PrivacyPolicy() {
             Legal
           </span>
           <h1
-            className="mt-4 font-display font-semibold text-text-primary leading-[1.05] tracking-[-0.02em]"
+            className="mt-4 font-display font-semibold text-text-warm leading-[1.05] tracking-[-0.02em]"
             style={{ fontSize: "clamp(2.5rem, 6vw, 4.5rem)" }}
           >
             Privacy Policy
           </h1>
-          <p className="mt-6 text-text-secondary text-lg leading-relaxed">
+          <p className="mt-6 text-text-warm-muted text-lg leading-relaxed">
             How Ruby Roo Ltd collects, uses, and protects your personal data.
             Written in plain English, not legalese.
           </p>
-          <p className="mt-4 font-mono text-sm text-text-tertiary">
+          <p className="mt-4 font-mono text-sm text-text-warm-subtle">
             Last updated: February 2026
           </p>
         </div>
@@ -34,30 +34,30 @@ export default function PrivacyPolicy() {
           =============================================================== */}
       <SectionWrapper padding="md" bg="secondary">
         <div className="max-w-3xl">
-          <h2 className="font-display font-semibold text-text-primary text-xl md:text-2xl">
+          <h2 className="font-display font-semibold text-text-warm text-xl md:text-2xl">
             1. Who we are
           </h2>
-          <div className="mt-6 space-y-4 text-text-secondary text-base leading-relaxed">
+          <div className="mt-6 space-y-4 text-text-warm-muted text-base leading-relaxed">
             <p>
               Ruby Roo Ltd is a UK-based education and business consultancy. We
               are the data controller for any personal information we collect
               through our website, communications, and services.
             </p>
-            <div className="p-6 rounded-xl bg-bg-primary border border-border">
+            <div className="p-6 rounded-xl bg-bg-dark border border-border">
               <p className="font-mono text-xs uppercase tracking-[0.15em] text-accent mb-4 font-semibold">
                 Data Controller
               </p>
-              <ul className="space-y-2 text-text-secondary text-sm">
+              <ul className="space-y-2 text-text-warm-muted text-sm">
                 <li>
-                  <span className="text-text-tertiary">Company:</span>{" "}
+                  <span className="text-text-warm-subtle">Company:</span>{" "}
                   Ruby Roo Ltd
                 </li>
                 <li>
-                  <span className="text-text-tertiary">Owner:</span>{" "}
+                  <span className="text-text-warm-subtle">Owner:</span>{" "}
                   Kim Watts
                 </li>
                 <li>
-                  <span className="text-text-tertiary">Email:</span>{" "}
+                  <span className="text-text-warm-subtle">Email:</span>{" "}
                   <a
                     href="mailto:kim@rubyroo.uk"
                     className="text-accent hover:text-accent-hover transition-colors"
@@ -66,11 +66,11 @@ export default function PrivacyPolicy() {
                   </a>
                 </li>
                 <li>
-                  <span className="text-text-tertiary">WhatsApp:</span>{" "}
+                  <span className="text-text-warm-subtle">WhatsApp:</span>{" "}
                   07367 212 240
                 </li>
                 <li>
-                  <span className="text-text-tertiary">Website:</span>{" "}
+                  <span className="text-text-warm-subtle">Website:</span>{" "}
                   <a
                     href="https://rubyroo.uk"
                     className="text-accent hover:text-accent-hover transition-colors"
@@ -89,10 +89,10 @@ export default function PrivacyPolicy() {
           =============================================================== */}
       <SectionWrapper padding="md" bg="primary">
         <div className="max-w-3xl">
-          <h2 className="font-display font-semibold text-text-primary text-xl md:text-2xl">
+          <h2 className="font-display font-semibold text-text-warm text-xl md:text-2xl">
             2. What we collect and why
           </h2>
-          <div className="mt-6 space-y-6 text-text-secondary text-base leading-relaxed">
+          <div className="mt-6 space-y-6 text-text-warm-muted text-base leading-relaxed">
             <p>
               We only collect personal data when there is a clear reason to do
               so. Here is exactly what we collect, why, and on what legal basis
@@ -100,17 +100,17 @@ export default function PrivacyPolicy() {
             </p>
 
             {/* Newsletter */}
-            <div className="p-6 rounded-xl bg-bg-secondary border border-border space-y-3">
-              <h3 className="font-display font-semibold text-text-primary text-lg">
+            <div className="p-6 rounded-xl bg-bg-dark-surface border border-border space-y-3">
+              <h3 className="font-display font-semibold text-text-warm text-lg">
                 Newsletter &amp; email opt-in
               </h3>
               <p>
                 When you sign up for our newsletter, we collect your{" "}
-                <span className="text-text-primary font-medium">
+                <span className="text-text-warm font-medium">
                   email address
                 </span>{" "}
                 and, optionally, your{" "}
-                <span className="text-text-primary font-medium">
+                <span className="text-text-warm font-medium">
                   first name
                 </span>
                 .
@@ -121,7 +121,7 @@ export default function PrivacyPolicy() {
                 is only active once you click the link in that email. This
                 ensures your consent is explicit and verifiable.
               </p>
-              <p className="text-sm text-text-tertiary">
+              <p className="text-sm text-text-warm-subtle">
                 <span className="text-accent font-mono text-xs">
                   Lawful basis:
                 </span>{" "}
@@ -130,24 +130,24 @@ export default function PrivacyPolicy() {
             </div>
 
             {/* Contact form */}
-            <div className="p-6 rounded-xl bg-bg-secondary border border-border space-y-3">
-              <h3 className="font-display font-semibold text-text-primary text-lg">
+            <div className="p-6 rounded-xl bg-bg-dark-surface border border-border space-y-3">
+              <h3 className="font-display font-semibold text-text-warm text-lg">
                 Contact form
               </h3>
               <p>
                 When you get in touch through our website, we collect your{" "}
-                <span className="text-text-primary font-medium">name</span>,{" "}
-                <span className="text-text-primary font-medium">
+                <span className="text-text-warm font-medium">name</span>,{" "}
+                <span className="text-text-warm font-medium">
                   email address
                 </span>
                 , and{" "}
-                <span className="text-text-primary font-medium">
+                <span className="text-text-warm font-medium">
                   message content
                 </span>
                 . We use this only to respond to your enquiry and, where
                 appropriate, to follow up on a potential working relationship.
               </p>
-              <p className="text-sm text-text-tertiary">
+              <p className="text-sm text-text-warm-subtle">
                 <span className="text-accent font-mono text-xs">
                   Lawful basis:
                 </span>{" "}
@@ -157,21 +157,21 @@ export default function PrivacyPolicy() {
             </div>
 
             {/* WhatsApp */}
-            <div className="p-6 rounded-xl bg-bg-secondary border border-border space-y-3">
-              <h3 className="font-display font-semibold text-text-primary text-lg">
+            <div className="p-6 rounded-xl bg-bg-dark-surface border border-border space-y-3">
+              <h3 className="font-display font-semibold text-text-warm text-lg">
                 WhatsApp communication
               </h3>
               <p>
                 If you contact us via WhatsApp, we will see your{" "}
-                <span className="text-text-primary font-medium">
+                <span className="text-text-warm font-medium">
                   phone number
                 </span>
                 ,{" "}
-                <span className="text-text-primary font-medium">
+                <span className="text-text-warm font-medium">
                   profile name
                 </span>
                 , and{" "}
-                <span className="text-text-primary font-medium">
+                <span className="text-text-warm font-medium">
                   message content
                 </span>
                 . WhatsApp messages are end-to-end encrypted by default.
@@ -184,7 +184,7 @@ export default function PrivacyPolicy() {
                 have no control over how Meta processes data on their
                 infrastructure.
               </p>
-              <p className="text-sm text-text-tertiary">
+              <p className="text-sm text-text-warm-subtle">
                 <span className="text-accent font-mono text-xs">
                   Lawful basis:
                 </span>{" "}
@@ -194,28 +194,28 @@ export default function PrivacyPolicy() {
             </div>
 
             {/* Client work */}
-            <div className="p-6 rounded-xl bg-bg-secondary border border-border space-y-3">
-              <h3 className="font-display font-semibold text-text-primary text-lg">
+            <div className="p-6 rounded-xl bg-bg-dark-surface border border-border space-y-3">
+              <h3 className="font-display font-semibold text-text-warm text-lg">
                 Client engagements
               </h3>
               <p>
                 When you become a client, we may collect additional details such
                 as your{" "}
-                <span className="text-text-primary font-medium">
+                <span className="text-text-warm font-medium">
                   business name
                 </span>
                 ,{" "}
-                <span className="text-text-primary font-medium">
+                <span className="text-text-warm font-medium">
                   billing address
                 </span>
                 , and{" "}
-                <span className="text-text-primary font-medium">
+                <span className="text-text-warm font-medium">
                   payment information
                 </span>{" "}
                 as needed to deliver our services and meet legal obligations
                 (such as invoicing and tax records).
               </p>
-              <p className="text-sm text-text-tertiary">
+              <p className="text-sm text-text-warm-subtle">
                 <span className="text-accent font-mono text-xs">
                   Lawful basis:
                 </span>{" "}
@@ -232,10 +232,10 @@ export default function PrivacyPolicy() {
           =============================================================== */}
       <SectionWrapper padding="md" bg="secondary">
         <div className="max-w-3xl">
-          <h2 className="font-display font-semibold text-text-primary text-xl md:text-2xl">
+          <h2 className="font-display font-semibold text-text-warm text-xl md:text-2xl">
             3. Cookies
           </h2>
-          <div className="mt-6 space-y-4 text-text-secondary text-base leading-relaxed">
+          <div className="mt-6 space-y-4 text-text-warm-muted text-base leading-relaxed">
             <p>
               Cookies are small text files stored on your device when you visit a
               website. We use them sparingly and only where necessary.
@@ -243,7 +243,7 @@ export default function PrivacyPolicy() {
 
             <div className="overflow-x-auto">
               <table className="w-full text-sm text-left border border-border rounded-lg overflow-hidden">
-                <thead className="bg-bg-primary">
+                <thead className="bg-bg-dark">
                   <tr>
                     <th className="px-5 py-3 font-mono text-xs uppercase tracking-wider text-accent font-semibold border-b border-border">
                       Type
@@ -258,36 +258,36 @@ export default function PrivacyPolicy() {
                 </thead>
                 <tbody className="divide-y divide-border">
                   <tr>
-                    <td className="px-5 py-3 text-text-primary font-medium">
+                    <td className="px-5 py-3 text-text-warm font-medium">
                       Essential
                     </td>
-                    <td className="px-5 py-3 text-text-secondary">
+                    <td className="px-5 py-3 text-text-warm-muted">
                       Keep the site working &mdash; things like remembering your
                       cookie preferences and maintaining sessions.
                     </td>
-                    <td className="px-5 py-3 text-text-tertiary">Yes</td>
+                    <td className="px-5 py-3 text-text-warm-subtle">Yes</td>
                   </tr>
                   <tr>
-                    <td className="px-5 py-3 text-text-primary font-medium">
+                    <td className="px-5 py-3 text-text-warm font-medium">
                       Analytics
                     </td>
-                    <td className="px-5 py-3 text-text-secondary">
+                    <td className="px-5 py-3 text-text-warm-muted">
                       Help us understand how people use the site so we can
                       improve it. Data is anonymised where possible.
                     </td>
-                    <td className="px-5 py-3 text-text-tertiary">
+                    <td className="px-5 py-3 text-text-warm-subtle">
                       No &mdash; opt-in only
                     </td>
                   </tr>
                   <tr>
-                    <td className="px-5 py-3 text-text-primary font-medium">
+                    <td className="px-5 py-3 text-text-warm font-medium">
                       Marketing
                     </td>
-                    <td className="px-5 py-3 text-text-secondary">
+                    <td className="px-5 py-3 text-text-warm-muted">
                       Used by third-party platforms (if any) for targeted
                       advertising. We currently do not use marketing cookies.
                     </td>
-                    <td className="px-5 py-3 text-text-tertiary">
+                    <td className="px-5 py-3 text-text-warm-subtle">
                       No &mdash; opt-in only
                     </td>
                   </tr>
@@ -309,10 +309,10 @@ export default function PrivacyPolicy() {
           =============================================================== */}
       <SectionWrapper padding="md" bg="primary">
         <div className="max-w-3xl">
-          <h2 className="font-display font-semibold text-text-primary text-xl md:text-2xl">
+          <h2 className="font-display font-semibold text-text-warm text-xl md:text-2xl">
             4. Third-party services
           </h2>
-          <div className="mt-6 space-y-4 text-text-secondary text-base leading-relaxed">
+          <div className="mt-6 space-y-4 text-text-warm-muted text-base leading-relaxed">
             <p>
               We use a small number of trusted third-party services to run our
               website and communications. Each has its own privacy policy, and we
@@ -320,7 +320,7 @@ export default function PrivacyPolicy() {
             </p>
             <ul className="space-y-3">
               <li className="pl-5 border-l-2 border-border">
-                <span className="text-text-primary font-medium">
+                <span className="text-text-warm font-medium">
                   Analytics
                 </span>{" "}
                 &mdash; We may use tools such as Google Analytics or Plausible
@@ -328,7 +328,7 @@ export default function PrivacyPolicy() {
                 IP anonymisation is enabled.
               </li>
               <li className="pl-5 border-l-2 border-border">
-                <span className="text-text-primary font-medium">
+                <span className="text-text-warm font-medium">
                   Email marketing
                 </span>{" "}
                 &mdash; We use an email marketing platform (such as Mailchimp,
@@ -336,7 +336,7 @@ export default function PrivacyPolicy() {
                 and name are stored on their servers for this purpose only.
               </li>
               <li className="pl-5 border-l-2 border-border">
-                <span className="text-text-primary font-medium">
+                <span className="text-text-warm font-medium">
                   Hosting
                 </span>{" "}
                 &mdash; Our website is hosted by a third-party provider. Server
@@ -344,7 +344,7 @@ export default function PrivacyPolicy() {
                 information as part of normal operations.
               </li>
               <li className="pl-5 border-l-2 border-border">
-                <span className="text-text-primary font-medium">
+                <span className="text-text-warm font-medium">
                   WhatsApp (Meta)
                 </span>{" "}
                 &mdash; If you contact us via WhatsApp, Meta&apos;s privacy policy
@@ -365,38 +365,38 @@ export default function PrivacyPolicy() {
           =============================================================== */}
       <SectionWrapper padding="md" bg="secondary">
         <div className="max-w-3xl">
-          <h2 className="font-display font-semibold text-text-primary text-xl md:text-2xl">
+          <h2 className="font-display font-semibold text-text-warm text-xl md:text-2xl">
             5. How long we keep your data
           </h2>
-          <div className="mt-6 space-y-4 text-text-secondary text-base leading-relaxed">
+          <div className="mt-6 space-y-4 text-text-warm-muted text-base leading-relaxed">
             <p>
               We do not keep data longer than necessary. Here are our retention
               periods:
             </p>
             <ul className="space-y-3">
               <li className="pl-5 border-l-2 border-border">
-                <span className="text-text-primary font-medium">
+                <span className="text-text-warm font-medium">
                   Newsletter subscribers
                 </span>{" "}
                 &mdash; Until you unsubscribe. When you unsubscribe, your data is
                 deleted from our mailing list within 30 days.
               </li>
               <li className="pl-5 border-l-2 border-border">
-                <span className="text-text-primary font-medium">
+                <span className="text-text-warm font-medium">
                   Contact form enquiries
                 </span>{" "}
                 &mdash; Up to 12 months after the last communication, unless the
                 enquiry leads to a client engagement.
               </li>
               <li className="pl-5 border-l-2 border-border">
-                <span className="text-text-primary font-medium">
+                <span className="text-text-warm font-medium">
                   Client records
                 </span>{" "}
                 &mdash; 6 years after the end of the engagement, in line with
                 HMRC requirements for financial records.
               </li>
               <li className="pl-5 border-l-2 border-border">
-                <span className="text-text-primary font-medium">
+                <span className="text-text-warm font-medium">
                   WhatsApp messages
                 </span>{" "}
                 &mdash; We do not systematically archive WhatsApp conversations.
@@ -413,10 +413,10 @@ export default function PrivacyPolicy() {
           =============================================================== */}
       <SectionWrapper padding="md" bg="primary">
         <div className="max-w-3xl">
-          <h2 className="font-display font-semibold text-text-primary text-xl md:text-2xl">
+          <h2 className="font-display font-semibold text-text-warm text-xl md:text-2xl">
             6. Your rights under UK GDPR
           </h2>
-          <div className="mt-6 space-y-4 text-text-secondary text-base leading-relaxed">
+          <div className="mt-6 space-y-4 text-text-warm-muted text-base leading-relaxed">
             <p>
               You have clear, enforceable rights over your personal data. Here
               they are:
@@ -461,12 +461,12 @@ export default function PrivacyPolicy() {
               ].map((item) => (
                 <div
                   key={item.right}
-                  className="p-4 rounded-lg bg-bg-secondary border border-border"
+                  className="p-4 rounded-lg bg-bg-dark-surface border border-border"
                 >
-                  <p className="font-display font-semibold text-text-primary text-sm mb-1">
+                  <p className="font-display font-semibold text-text-warm text-sm mb-1">
                     Right to {item.right.toLowerCase()}
                   </p>
-                  <p className="text-text-secondary text-sm leading-relaxed">
+                  <p className="text-text-warm-muted text-sm leading-relaxed">
                     {item.description}
                   </p>
                 </div>
@@ -491,10 +491,10 @@ export default function PrivacyPolicy() {
           =============================================================== */}
       <SectionWrapper padding="md" bg="secondary">
         <div className="max-w-3xl">
-          <h2 className="font-display font-semibold text-text-primary text-xl md:text-2xl">
+          <h2 className="font-display font-semibold text-text-warm text-xl md:text-2xl">
             7. Withdrawing consent
           </h2>
-          <div className="mt-6 space-y-4 text-text-secondary text-base leading-relaxed">
+          <div className="mt-6 space-y-4 text-text-warm-muted text-base leading-relaxed">
             <p>
               Where we process your data based on consent (for example, our
               newsletter), you can withdraw that consent at any time. This
@@ -534,15 +534,15 @@ export default function PrivacyPolicy() {
           =============================================================== */}
       <SectionWrapper padding="md" bg="primary">
         <div className="max-w-3xl">
-          <h2 className="font-display font-semibold text-text-primary text-xl md:text-2xl">
+          <h2 className="font-display font-semibold text-text-warm text-xl md:text-2xl">
             8. Subject access requests
           </h2>
-          <div className="mt-6 space-y-4 text-text-secondary text-base leading-relaxed">
+          <div className="mt-6 space-y-4 text-text-warm-muted text-base leading-relaxed">
             <p>
               You have the right to request a copy of all personal data we hold
               about you. This is called a Subject Access Request (SAR).
             </p>
-            <div className="p-6 rounded-xl bg-bg-secondary border border-border space-y-3">
+            <div className="p-6 rounded-xl bg-bg-dark-surface border border-border space-y-3">
               <p className="font-mono text-xs uppercase tracking-[0.15em] text-accent mb-2 font-semibold">
                 How to make a SAR
               </p>
@@ -555,13 +555,13 @@ export default function PrivacyPolicy() {
                   kim@rubyroo.uk
                 </a>{" "}
                 with the subject line{" "}
-                <span className="font-mono text-text-primary text-sm bg-bg-primary px-2 py-0.5 rounded">
+                <span className="font-mono text-text-warm text-sm bg-bg-dark px-2 py-0.5 rounded">
                   Subject Access Request
                 </span>
                 . Include enough information for us to verify your identity and
                 locate your data.
               </p>
-              <p className="text-sm text-text-tertiary">
+              <p className="text-sm text-text-warm-subtle">
                 We will respond within one calendar month. There is no fee for
                 a standard SAR. If your request is manifestly unfounded or
                 excessive, we may charge a reasonable fee or refuse to act on it
@@ -577,10 +577,10 @@ export default function PrivacyPolicy() {
           =============================================================== */}
       <SectionWrapper padding="md" bg="secondary">
         <div className="max-w-3xl">
-          <h2 className="font-display font-semibold text-text-primary text-xl md:text-2xl">
+          <h2 className="font-display font-semibold text-text-warm text-xl md:text-2xl">
             9. Data security
           </h2>
-          <div className="mt-6 space-y-4 text-text-secondary text-base leading-relaxed">
+          <div className="mt-6 space-y-4 text-text-warm-muted text-base leading-relaxed">
             <p>
               We take reasonable technical and organisational measures to protect
               your personal data against unauthorised access, loss, or
@@ -615,10 +615,10 @@ export default function PrivacyPolicy() {
           =============================================================== */}
       <SectionWrapper padding="md" bg="primary">
         <div className="max-w-3xl">
-          <h2 className="font-display font-semibold text-text-primary text-xl md:text-2xl">
+          <h2 className="font-display font-semibold text-text-warm text-xl md:text-2xl">
             10. Children&apos;s data
           </h2>
-          <div className="mt-6 space-y-4 text-text-secondary text-base leading-relaxed">
+          <div className="mt-6 space-y-4 text-text-warm-muted text-base leading-relaxed">
             <p>
               Our website and services are not directed at children under the age
               of 16. We do not knowingly collect personal data from anyone under
@@ -641,10 +641,10 @@ export default function PrivacyPolicy() {
           =============================================================== */}
       <SectionWrapper padding="md" bg="secondary">
         <div className="max-w-3xl">
-          <h2 className="font-display font-semibold text-text-primary text-xl md:text-2xl">
+          <h2 className="font-display font-semibold text-text-warm text-xl md:text-2xl">
             11. Changes to this policy
           </h2>
-          <div className="mt-6 space-y-4 text-text-secondary text-base leading-relaxed">
+          <div className="mt-6 space-y-4 text-text-warm-muted text-base leading-relaxed">
             <p>
               We may update this privacy policy from time to time to reflect
               changes in our practices, services, or the law. When we make
@@ -662,10 +662,10 @@ export default function PrivacyPolicy() {
           =============================================================== */}
       <SectionWrapper padding="md" bg="primary">
         <div className="max-w-3xl">
-          <h2 className="font-display font-semibold text-text-primary text-xl md:text-2xl">
+          <h2 className="font-display font-semibold text-text-warm text-xl md:text-2xl">
             12. Your right to complain
           </h2>
-          <div className="mt-6 space-y-4 text-text-secondary text-base leading-relaxed">
+          <div className="mt-6 space-y-4 text-text-warm-muted text-base leading-relaxed">
             <p>
               If you are unhappy with how we have handled your personal data,
               we would appreciate the chance to put it right. Please contact us
@@ -682,13 +682,13 @@ export default function PrivacyPolicy() {
               If you are not satisfied with our response, you have the right to
               lodge a complaint with the UK&apos;s supervisory authority:
             </p>
-            <div className="p-6 rounded-xl bg-bg-secondary border border-border">
+            <div className="p-6 rounded-xl bg-bg-dark-surface border border-border">
               <p className="font-mono text-xs uppercase tracking-[0.15em] text-accent mb-4 font-semibold">
                 Information Commissioner&apos;s Office (ICO)
               </p>
-              <ul className="space-y-2 text-text-secondary text-sm">
+              <ul className="space-y-2 text-text-warm-muted text-sm">
                 <li>
-                  <span className="text-text-tertiary">Website:</span>{" "}
+                  <span className="text-text-warm-subtle">Website:</span>{" "}
                   <a
                     href="https://ico.org.uk"
                     target="_blank"
@@ -699,11 +699,11 @@ export default function PrivacyPolicy() {
                   </a>
                 </li>
                 <li>
-                  <span className="text-text-tertiary">Helpline:</span>{" "}
+                  <span className="text-text-warm-subtle">Helpline:</span>{" "}
                   0303 123 1113
                 </li>
                 <li>
-                  <span className="text-text-tertiary">Address:</span>{" "}
+                  <span className="text-text-warm-subtle">Address:</span>{" "}
                   Wycliffe House, Water Lane, Wilmslow, Cheshire, SK9 5AF
                 </li>
               </ul>
@@ -717,19 +717,19 @@ export default function PrivacyPolicy() {
           =============================================================== */}
       <SectionWrapper padding="lg" bg="secondary">
         <div className="max-w-3xl">
-          <h2 className="font-display font-semibold text-text-primary text-xl md:text-2xl">
+          <h2 className="font-display font-semibold text-text-warm text-xl md:text-2xl">
             13. Contact us
           </h2>
-          <div className="mt-6 space-y-4 text-text-secondary text-base leading-relaxed">
+          <div className="mt-6 space-y-4 text-text-warm-muted text-base leading-relaxed">
             <p>
               If you have any questions about this privacy policy, your data, or
               your rights, get in touch. We are a small team and Kim reads every
               email personally.
             </p>
-            <div className="p-6 rounded-xl bg-bg-primary border border-border">
-              <ul className="space-y-2 text-text-secondary text-sm">
+            <div className="p-6 rounded-xl bg-bg-dark border border-border">
+              <ul className="space-y-2 text-text-warm-muted text-sm">
                 <li>
-                  <span className="text-text-tertiary">Email:</span>{" "}
+                  <span className="text-text-warm-subtle">Email:</span>{" "}
                   <a
                     href="mailto:kim@rubyroo.uk"
                     className="text-accent hover:text-accent-hover transition-colors"
@@ -738,11 +738,11 @@ export default function PrivacyPolicy() {
                   </a>
                 </li>
                 <li>
-                  <span className="text-text-tertiary">WhatsApp:</span>{" "}
+                  <span className="text-text-warm-subtle">WhatsApp:</span>{" "}
                   07367 212 240
                 </li>
                 <li>
-                  <span className="text-text-tertiary">Website:</span>{" "}
+                  <span className="text-text-warm-subtle">Website:</span>{" "}
                   <a
                     href="https://rubyroo.uk"
                     className="text-accent hover:text-accent-hover transition-colors"

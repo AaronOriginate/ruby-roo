@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import type { ReactNode } from "react";
 
@@ -14,8 +13,8 @@ interface SectionWrapperProps {
   /** HTML id for scroll targeting */
   id?: string;
   /** Background variant */
-  bg?: "primary" | "secondary" | "tertiary";
-  /** Whether to apply fade-in animation */
+  bg?: "primary" | "secondary" | "tertiary" | "dark" | "dark-surface" | "dark-elevated" | "light";
+  /** Whether to apply scroll reveal (via data-reveal attribute for GSAP) */
   animate?: boolean;
 }
 
@@ -36,9 +35,13 @@ const maxWidthMap = {
 };
 
 const bgMap = {
-  primary: "bg-bg-primary",
-  secondary: "bg-bg-secondary",
-  tertiary: "bg-bg-tertiary",
+  primary: "bg-bg-dark",
+  secondary: "bg-bg-dark-surface",
+  tertiary: "bg-bg-dark-elevated",
+  dark: "bg-bg-dark",
+  "dark-surface": "bg-bg-dark-surface",
+  "dark-elevated": "bg-bg-dark-elevated",
+  light: "bg-bg-light",
 };
 
 export function SectionWrapper({
@@ -50,35 +53,20 @@ export function SectionWrapper({
   bg = "primary",
   animate = true,
 }: SectionWrapperProps) {
-  const content = (
-    <div
-      className={cn(
-        maxWidthMap[maxWidth],
-        "mx-auto w-full px-5 md:px-10 lg:px-20"
-      )}
-    >
-      {children}
-    </div>
-  );
-
-  if (animate) {
-    return (
-      <motion.section
-        id={id}
-        className={cn(bgMap[bg], paddingMap[padding], className)}
-        initial={{ opacity: 0, y: 30 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-80px" }}
-        transition={{ duration: 0.6, ease: "easeOut" }}
-      >
-        {content}
-      </motion.section>
-    );
-  }
-
   return (
-    <section id={id} className={cn(bgMap[bg], paddingMap[padding], className)}>
-      {content}
+    <section
+      id={id}
+      className={cn(bgMap[bg], paddingMap[padding], className)}
+      {...(animate ? { "data-reveal": true } : {})}
+    >
+      <div
+        className={cn(
+          maxWidthMap[maxWidth],
+          "mx-auto w-full px-5 md:px-10 lg:px-20"
+        )}
+      >
+        {children}
+      </div>
     </section>
   );
 }

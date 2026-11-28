@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 export function LogoWordmark({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 1080 1080"
+      viewBox="100 350 880 360"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={cn("h-auto", className)}
